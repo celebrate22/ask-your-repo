@@ -14,6 +14,9 @@ class RepositoryRecord(Base):
     """One indexed repository revision."""
 
     __tablename__ = "repositories"
+    __table_args__ = (
+        UniqueConstraint("url", name="uq_repositories_url"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     url: Mapped[str] = mapped_column(Text, nullable=False)
