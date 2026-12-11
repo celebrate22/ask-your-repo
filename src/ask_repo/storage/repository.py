@@ -50,6 +50,9 @@ def save_scan(
         )
         if previous is not None:
             session.delete(previous)
+            # Issue the delete before inserting the row with the same unique URL.
+            # Both statements remain inside this transaction and roll back together.
+            session.flush()
         session.add(repository)
 
     return repository
