@@ -49,7 +49,7 @@ def keyword_search(
     metadata_tokens = [
         _tokens(" ".join(
             str(chunk.get(field, ""))
-            for field in ("file", "name", "qualified_name")
+            for field in ("file", "path", "name", "qualified_name")
         ))
         for chunk in chunk_dicts
     ]
