@@ -47,20 +47,24 @@ chunk slicing use the same source string.
 
 Install the package and development dependency, then run the tests:
 
-```sh
+```powershell
 python -m pip install -e '.[dev]'
 pytest
 ```
 
-Run the API locally with Uvicorn:
+Run the API locally with Uvicorn. In PowerShell, set a database URL and the
+parent folder that contains repositories you allow the API to scan:
 
 ```sh
-uvicorn ask_repo.api.app:app --reload
+$env:DATABASE_URL = "sqlite:///./ask_repo.sqlite3"
+$env:ALLOWED_REPOSITORY_ROOT = "C:\\path\\to\\your\\repositories"
+uvicorn ask_repo.api.app:create_app_from_env --factory --reload
 ```
 
-Open `http://127.0.0.1:8000/health`; the response should be
-`{"status":"ok"}`. The health endpoint confirms that the API process is
-responding. It does not yet check a database or other services.
+The API creates the database tables when it starts. Open
+`http://127.0.0.1:8000/health`; the response should be `{"status":"ok"}`.
+The `/index` and `/query` routes use the configured database and repository
+folder. Keep the server local while it has no authentication.
 
 ## Keyword retrieval evaluation
 
