@@ -79,6 +79,20 @@ folder. Keep the server local while it has no authentication.
   default app has no model configured, so this route returns `503` until one
   is supplied.
 
+To index a checkout, send `POST /index` with its local folder name and a stable
+repository identifier:
+
+```json
+{
+  "repository_url": "https://github.com/example/project.git",
+  "path": "project",
+  "revision": "optional-commit-id"
+}
+```
+
+The API scans the local folder named `project`; it does not clone the remote
+URL. Then send `POST /query` with the same `repository_url` and a question.
+
 ## Keyword retrieval evaluation
 
 `keyword_search(chunks, query)` ranks chunks with BM25-style keyword matching
