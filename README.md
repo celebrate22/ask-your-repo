@@ -51,13 +51,13 @@ Install the package and development dependency, then run the tests:
 
 ```powershell
 python -m pip install -e '.[dev]'
-pytest
+python -m pytest
 ```
 
 Run the API locally with Uvicorn. In PowerShell, set a database URL and the
 parent folder that contains repositories you allow the API to scan:
 
-```sh
+```powershell
 $env:DATABASE_URL = "sqlite:///./ask_repo.sqlite3"
 $env:ALLOWED_REPOSITORY_ROOT = "C:\\path\\to\\your\\repositories"
 uvicorn ask_repo.api.app:create_app_from_env --factory --reload
