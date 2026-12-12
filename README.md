@@ -93,6 +93,12 @@ repository identifier:
 The API scans the local folder named `project`; it does not clone the remote
 URL. Then send `POST /query` with the same `repository_url` and a question.
 
+The index route only reads folders beneath `ALLOWED_REPOSITORY_ROOT`. If any
+Python files cannot be read or parsed, the response lists them and the partial
+scan is not saved, so an existing complete index remains available. Citation
+validation checks that cited paths and line ranges occur in retrieved chunks;
+it does not prove that a citation supports the wording of an answer.
+
 ## Keyword retrieval evaluation
 
 `keyword_search(chunks, query)` ranks chunks with BM25-style keyword matching
