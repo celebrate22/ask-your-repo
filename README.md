@@ -5,9 +5,11 @@ and eventually answering questions with source citations.
 
 ## Current capabilities
 
-The project currently supports local Python ingestion and keyword retrieval.
-It does not yet call an LLM, create embeddings, or store chunks in a database.
-It also exposes a small FastAPI health endpoint at `/health`.
+The project scans local Python repositories, stores code chunks in a SQLAlchemy
+database, and retrieves relevant chunks with BM25-style keyword search. It can
+format prompts and validate citations, and its FastAPI app exposes indexing,
+query, and answer routes. Answer generation currently uses an injected model
+function; no real model provider or embeddings are configured yet.
 
 `chunk_repo(root)` finds Python files, reads and parses each source once, and
 returns a `ChunkScan` with `chunks` and `skipped` records. A frozen `Chunk`
