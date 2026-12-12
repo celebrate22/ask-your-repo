@@ -68,6 +68,17 @@ The API creates the database tables when it starts. Open
 The `/index` and `/query` routes use the configured database and repository
 folder. Keep the server local while it has no authentication.
 
+### API routes
+
+- `POST /index` scans a local repository folder under
+  `ALLOWED_REPOSITORY_ROOT` and stores its chunks.
+- `POST /query` retrieves matching chunks and returns both the prompt and
+  evidence. It does not generate an answer.
+- `POST /answer` passes the prompt to a configured model function, then returns
+  the answer, retrieved evidence, and citations the validator removed. The
+  default app has no model configured, so this route returns `503` until one
+  is supplied.
+
 ## Keyword retrieval evaluation
 
 `keyword_search(chunks, query)` ranks chunks with BM25-style keyword matching
